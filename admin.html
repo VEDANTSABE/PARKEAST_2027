@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkEasy Admin Portal — Verification &amp; Bookings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="demo-strip" role="region" aria-label="Demo mode notice">
+    <span class="demo-pill">ADMIN DEMO</span>
+    <span>Separate admin portal · Approvals &amp; rejections sync live with the main ParkEasy app in this browser.</span>
+  </div>
+
+  <!-- Admin Navbar (shown when signed in as admin) -->
+  <header id="admin-navbar" class="navbar hidden">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-link">
+        <span id="admin-nav-logo"></span>
+        <span>ParkEasy <span class="badge badge-accent" style="margin-left: 4px;">Admin</span></span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <a href="index.html" class="btn btn-outline btn-sm">Back to main app</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="admin-reset-btn">Reset demo data</button>
+        <button type="button" class="btn btn-dark btn-sm" id="admin-logout-btn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Separate Admin Login -->
+    <section id="view-admin-login" class="auth-shell">
+      <div class="container" style="max-width: 480px;">
+        <div class="card" style="padding: 30px;">
+          <div class="brand-link" style="margin-bottom: 18px;">
+            <span id="admin-login-logo"></span>
+            <span>ParkEasy Admin</span>
+          </div>
+          <h1 class="h2-section" style="margin-bottom: 8px;">
+            Admin
+            <span class="hand-word">
+              sign in
+              <span class="hand-mark-slot" data-mark="underline"></span>
+            </span>
+          </h1>
+          <p class="subtle" style="margin-bottom: 20px;">
+            Separate portal for reviewing Driver &amp; Owner verifications, parking listings, and simulated commission.
+          </p>
+
+          <form id="admin-login-form" class="form-grid">
+            <div class="field">
+              <label for="admin-email">Admin email</label>
+              <input id="admin-email" class="input" type="email" value="admin@parkeasy.demo" required />
+            </div>
+            <div class="field">
+              <label for="admin-password">Password</label>
+              <input id="admin-password" class="input" type="password" value="admin123" required />
+            </div>
+            <div id="admin-login-error" class="alert alert-danger hidden" role="alert"></div>
+            <button type="submit" class="btn btn-primary btn-block">Sign in to Admin Portal</button>
+          </form>
+
+          <div class="demo-accounts-box" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="subtle">Demo: <code>admin@parkeasy.demo</code> / <code>admin123</code></span>
+            <a href="index.html" class="subtle" style="font-weight: 700; color: var(--ink); text-decoration: underline;">
+              &larr; Driver / Owner login
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="view-admin-dashboard" class="container dashboard-shell hidden">
+      <div class="dashboard-header">
+        <div>
+          <span class="badge badge-neutral">Platform Operations</span>
+          <h1 class="h2-section" style="margin-top: 8px;">
+            Approvals &amp;
+            <span class="hand-word">
+              bookings
+              <span class="hand-mark-slot" data-mark="circle"></span>
+            </span>
+          </h1>
+        </div>
+        <div class="subtabs" role="tablist" aria-label="Admin sections">
+          <button type="button" class="subtab is-active" data-admin-tab="users">User verifications</button>
+          <button type="button" class="subtab" data-admin-tab="listings">Space listings</button>
+          <button type="button" class="subtab" data-admin-tab="bookings">Bookings &amp; commission</button>
+        </div>
+      </div>
+
+      <div id="admin-stats" class="stats-row"></div>
+
+      <div id="admin-tab-users">
+        <div id="admin-users-list" class="spaces-list"></div>
+      </div>
+
+      <div id="admin-tab-listings" class="hidden">
+        <div id="admin-listings-list" class="spaces-list"></div>
+      </div>
+
+      <div id="admin-tab-bookings" class="hidden">
+        <div class="alert alert-success" style="margin-bottom: 16px;">
+          <span><strong>Simulated commission view:</strong> Platform commission is calculated at 15% of simulated booking gross.</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Driver</th>
+                <th>Space &amp; Slot</th>
+                <th>Time Window</th>
+                <th>Status</th>
+                <th>Gross (Simulated)</th>
+                <th>Commission (15%)</th>
+                <th>Owner Net (Simulated)</th>
+              </tr>
+            </thead>
+            <tbody id="admin-bookings-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand-link">
+        <span id="admin-footer-logo"></span>
+        <span>ParkEasy Admin Portal</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Main App</a>
+        <a href="https://github.com/parkeasy-prototype" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:hello@parkeasy.demo">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Rejection Reason Modal -->
+  <div id="modal-reject" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-reject-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-reject-title" class="h3-card">Provide rejection reason</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="reject-cancel-btn">Cancel</button>
+      </div>
+      <form id="reject-form" class="form-grid">
+        <div class="field">
+          <label for="reject-reason-input">Reason visible to the user</label>
+          <textarea id="reject-reason-input" class="textarea" rows="3" placeholder="e.g. Driving licence expiry date is blurred or missing" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-danger">Confirm Rejection</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/illustrations.js"></script>
+  <script defer src="js/admin.js"></script>
+</body>
+</html>

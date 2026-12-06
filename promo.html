@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkEasy — 35s Vertical Promo (9:16)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/promo.css" />
+</head>
+<body>
+  <header class="promo-topbar">
+    <a href="index.html" class="promo-brand" aria-label="Back to ParkEasy Prototype">
+      <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 4L35 12.5V27.5L20 36L5 27.5V12.5L20 4Z" fill="#86EF8A" stroke="#111315" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M15 27V13H21.5C24.2 13 26 14.7 26 17.2C26 19.7 24.2 21.4 21.5 21.4H15" stroke="#111315" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="28.5" cy="27.5" r="2.2" fill="#111315"/>
+      </svg>
+      <span>ParkEasy <span class="promo-pill">9:16 Promo · 35s</span></span>
+    </a>
+
+    <div class="promo-top-actions">
+      <a href="index.html" class="pbtn pbtn-outline">Back to App</a>
+      <button type="button" class="pbtn pbtn-accent" id="btn-export-video">
+        Export 1080×1920 Video (.webm)
+      </button>
+    </div>
+  </header>
+
+  <main class="promo-workspace">
+    <!-- 9:16 Vertical Stage -->
+    <section class="stage-column" aria-label="9:16 Vertical Promo Canvas">
+      <div class="phone-frame">
+        <canvas
+          id="promo-canvas"
+          width="1080"
+          height="1920"
+          aria-label="ParkEasy 35-second vertical SaaS motion graphics promo"
+        ></canvas>
+
+        <!-- Click-to-play overlay before first start -->
+        <button type="button" class="play-overlay" id="play-overlay" aria-label="Play promo with sound">
+          <span class="play-overlay-ring">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+          </span>
+          <span class="play-overlay-label">Play 35s Promo (with sound)</span>
+        </button>
+
+        <!-- Export progress banner -->
+        <div id="export-status" class="export-status hidden" role="status" aria-live="polite">
+          <span class="export-dot"></span>
+          <span id="export-status-text">Rendering 1080×1920 video…</span>
+        </div>
+      </div>
+
+      <!-- Transport Controls -->
+      <div class="transport-bar">
+        <div class="transport-row">
+          <div class="transport-buttons">
+            <button type="button" class="pbtn pbtn-dark" id="btn-play-pause">Play</button>
+            <button type="button" class="pbtn pbtn-outline" id="btn-restart">Restart</button>
+            <button type="button" class="pbtn pbtn-outline" id="btn-mute" aria-pressed="false">Sound: On</button>
+          </div>
+          <div class="timecode" id="timecode-label">00.0s / 35.0s</div>
+        </div>
+
+        <input
+          type="range"
+          id="timeline-scrubber"
+          class="scrubber"
+          min="0"
+          max="35"
+          step="0.05"
+          value="0"
+          aria-label="Promo timeline scrubber"
+        />
+
+        <div class="scene-pills" id="scene-pills" aria-label="Jump to scene">
+          <button type="button" class="scene-pill is-active" data-seek="0">0–5s Glitch</button>
+          <button type="button" class="scene-pill" data-seek="5">5–9s Split Paths</button>
+          <button type="button" class="scene-pill" data-seek="9">9–12s Connected</button>
+          <button type="button" class="scene-pill" data-seek="12">12–17s PIN Search</button>
+          <button type="button" class="scene-pill" data-seek="17">17–23s Slot Map</button>
+          <button type="button" class="scene-pill" data-seek="23">23–27s QR Check-in</button>
+          <button type="button" class="scene-pill" data-seek="27">27–31s Idle Space</button>
+          <button type="button" class="scene-pill" data-seek="31">31–35s End Card</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="js/promo.js"></script>
+</body>
+</html>

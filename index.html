@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkEasy — Smart Parking Marketplace Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Global Demo Banner -->
+  <div class="demo-strip" role="region" aria-label="Demo mode notice">
+    <span class="demo-pill">DEMO MODE</span>
+    <span>Simulated OTP, approvals &amp; payments. Do not upload real documents — files are never stored or sent.</span>
+  </div>
+
+  <!-- Navbar (shown after login) -->
+  <header id="app-navbar" class="navbar hidden">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand-link" data-nav="home" aria-label="ParkEasy Home">
+        <span id="nav-logo-slot"></span>
+        <span>ParkEasy</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <button type="button" class="nav-link" id="nav-dashboard-btn" data-nav="dashboard">Dashboard</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="nav-profile-btn">
+          <span>Profile</span>
+          <span id="nav-status-pill" class="badge badge-pending">Pending</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="nav-logout-btn">Log out</button>
+      </div>
+
+      <button
+        type="button"
+        class="nav-mobile-toggle"
+        id="nav-mobile-toggle"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5H17M3 10H17M3 15H17" stroke="#111315" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="nav-mobile-drawer" class="nav-mobile-drawer hidden">
+      <button type="button" class="btn btn-primary btn-sm" id="mobile-dashboard-btn" data-nav="dashboard">Open Dashboard</button>
+      <button type="button" class="btn btn-outline btn-sm" id="mobile-profile-btn">Profile &amp; Verification</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="mobile-logout-btn">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         1. LOGIN PAGE (First Screen)
+         ================================================================ -->
+    <section id="view-login" class="auth-shell">
+      <div class="container">
+
+        <!-- Top bar: brand + the two info tabs + way back to the login form -->
+        <div class="login-topbar">
+          <div class="brand-link">
+            <span id="login-logo-slot"></span>
+            <span>ParkEasy</span>
+          </div>
+          <nav class="login-nav" aria-label="Learn about ParkEasy">
+            <div class="login-tabs">
+              <button type="button" class="login-tab" data-login-tab="how">How it works</button>
+              <button type="button" class="login-tab" data-login-tab="about">About</button>
+              <a href="promo.html" class="login-tab" style="text-decoration: none;">35s Promo</a>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm is-active" data-login-tab="login" id="login-back-btn">Log in / Sign up</button>
+          </nav>
+        </div>
+
+        <!-- Panel 1: Interactive Parking-Gate Scene + Ticket Login Card -->
+        <div id="login-panel-main">
+          <div class="login-gate-layout">
+            <!-- Interactive Parking Gate Scene -->
+            <div class="scene-stage-col">
+              <div style="margin-bottom: 16px;">
+                <h1 class="h1-hero" style="margin-bottom: 10px;">
+                  Tap the gate,
+                  <span class="hand-word">
+                    park
+                    <span class="hand-mark-slot" data-mark="circle"></span>
+                  </span>
+                  smarter.
+                </h1>
+                <p id="scene-tagline" class="lead" style="max-width: 48ch;">
+                  Find and book parking &mdash; private bays and live hubs ready in seconds.
+                </p>
+              </div>
+
+              <div class="scene-card" id="login-scene-card">
+                <div class="scene-card-header">
+                  <span id="scene-gate-status" class="badge badge-open">Gate closed · Ready</span>
+                  <button
+                    type="button"
+                    class="btn btn-ghost btn-sm"
+                    id="btn-skip-scene-anim"
+                    aria-pressed="false"
+                  >
+                    Skip animation
+                  </button>
+                </div>
+
+                <div id="login-scene-svg" class="scene-svg-wrap"></div>
+
+                <div class="scene-card-footer">
+                  <span id="scene-caption" class="subtle">
+                    Type in the ticket to blink headlights · Log in to lift the barrier
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Parking Ticket Card (flips on Create Account) -->
+            <div class="ticket-card-wrap">
+              <div id="auth-ticket-inner" class="ticket-card-inner">
+                <div class="ticket-face ticket-face--front auth-card">
+                  <div class="ticket-header-strip">
+                    <span class="badge badge-accent">Demo login</span>
+                    <span class="subtle">No real passwords · Prototype</span>
+                  </div>
+
+                  <div class="ticket-perforation" aria-hidden="true">
+                    <span class="ticket-notch ticket-notch--left"></span>
+                    <span class="ticket-dash"></span>
+                    <span class="ticket-notch ticket-notch--right"></span>
+                  </div>
+
+                  <div class="role-tabs role-tabs--3" role="tablist" aria-label="Account role">
+                    <button
+                      type="button"
+                      role="tab"
+                      id="tab-role-driver"
+                      class="role-tab is-selected"
+                      aria-selected="true"
+                      data-role="driver"
+                    >
+                      <span class="role-tab-title">Driver</span>
+                      <span class="role-tab-sub">Find and book parking</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      id="tab-role-owner"
+                      class="role-tab"
+                      aria-selected="false"
+                      data-role="owner"
+                    >
+                      <span class="role-tab-title">Parking Owner</span>
+                      <span class="role-tab-sub">List your space and earn</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      id="tab-role-big"
+                      class="role-tab"
+                      aria-selected="false"
+                      data-role="big-parking"
+                    >
+                      <span class="role-tab-title">Big Parking</span>
+                      <span class="role-tab-sub">Live availability for malls, hospitals, offices</span>
+                    </button>
+                  </div>
+
+                  <p id="auth-role-hint" class="field-hint" style="margin: -6px 0 14px;">
+                    <strong>Driver:</strong> Find and book parking.
+                  </p>
+
+                  <form id="auth-form" class="form-grid" novalidate>
+                    <div class="field">
+                      <label for="auth-identifier">Email or mobile number</label>
+                      <input
+                        id="auth-identifier"
+                        class="input"
+                        type="text"
+                        placeholder="e.g. driver@parkeasy.demo or 9876543210"
+                        autocomplete="username"
+                        required
+                      />
+                    </div>
+
+                    <div class="field">
+                      <label for="auth-password">Password (demo only)</label>
+                      <div class="input-wrap">
+                        <input
+                          id="auth-password"
+                          class="input"
+                          type="password"
+                          placeholder="Enter demo password (min 4 chars)"
+                          autocomplete="current-password"
+                          required
+                        />
+                        <button type="button" class="input-toggle" id="auth-password-toggle" aria-pressed="false" aria-label="Show password">Show</button>
+                      </div>
+                    </div>
+
+                    <div id="auth-error" class="alert alert-danger hidden" role="alert"></div>
+
+                    <div class="form-row-2">
+                      <button type="submit" class="btn btn-primary" id="btn-login">Log in</button>
+                      <button type="button" class="btn btn-outline" id="btn-create-account">Create account</button>
+                    </div>
+                  </form>
+
+                  <div class="demo-accounts-box">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                      <span class="subtle">Demo login chips (pass: <code>demo123</code>)</span>
+                      <a href="admin.html" class="subtle" style="font-weight: 700; color: var(--ink); text-decoration: underline;">
+                        Admin login &rarr;
+                      </a>
+                    </div>
+                    <div class="demo-chips">
+                      <button type="button" class="demo-chip" data-demo-user="driver-verified">Verified Driver</button>
+                      <button type="button" class="demo-chip" data-demo-user="driver-pending">Pending Driver</button>
+                      <button type="button" class="demo-chip" data-demo-user="owner-verified">Verified Owner</button>
+                      <button type="button" class="demo-chip" data-demo-user="bigparking-verified">Big Parking</button>
+                      <button type="button" class="demo-chip" data-demo-user="owner-rejected">Rejected Owner</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Back face shown during Create Account flip -->
+                <div class="ticket-face ticket-face--back auth-card" aria-hidden="true">
+                  <div class="ticket-header-strip">
+                    <span class="badge badge-accent">Verification Pass</span>
+                    <span class="subtle">Step 2</span>
+                  </div>
+                  <div style="padding-block: 48px; text-align: center;">
+                    <div style="font-weight: 800; font-size: 1.35rem; margin-bottom: 8px;">Opening verification form&hellip;</div>
+                    <p class="subtle">Complete simulated OTP and demo profile details next.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><!-- /login-gate-layout -->
+        </div><!-- /login-panel-main -->
+
+        <!-- Panel 2: How it works -->
+        <div id="login-panel-how" class="info-panel hidden">
+          <h2 class="h2-section">
+            How ParkEasy
+            <span class="hand-word">
+              works
+              <span class="hand-mark-slot" data-mark="underline"></span>
+            </span>
+          </h2>
+          <p class="lead" style="margin: 10px 0 26px; max-width: 58ch;">
+            Getting started takes about two minutes. Pick the side that fits you &mdash; you can always create a second account later.
+          </p>
+
+          <div class="role-steps-grid">
+            <div class="card">
+              <span class="badge badge-accent">I need parking &middot; Driver</span>
+              <ol class="steps-list">
+                <li>
+                  <span class="step-num">1</span>
+                  <span><strong>Create your account</strong><span class="subtle">Choose <em>Driver</em>, enter your email or mobile number and set a password.</span></span>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <span><strong>Get verified (one time)</strong><span class="subtle">Add your name, confirm your mobile with a simulated OTP, then enter your licence and vehicle details. An admin approves you.</span></span>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <span><strong>Find a free space</strong><span class="subtle">Choose a date and time, then filter by vehicle type and price. Only slots that are free for your time are shown.</span></span>
+                </li>
+                <li>
+                  <span class="step-num">4</span>
+                  <span><strong>Book and park</strong><span class="subtle">Confirm the (simulated) payment, get a QR ticket, check in when you arrive and check out when you leave.</span></span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="card">
+              <span class="badge badge-neutral">I have a space &middot; Parking Owner</span>
+              <ol class="steps-list">
+                <li>
+                  <span class="step-num">1</span>
+                  <span><strong>Create your account</strong><span class="subtle">Choose <em>Parking Owner</em>, enter your email or mobile number and set a password.</span></span>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <span><strong>Get verified (one time)</strong><span class="subtle">Add your ID, a proof of ownership, the parking address and a pin on the map. An admin checks and approves you.</span></span>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <span><strong>List your space</strong><span class="subtle">Add a title, hourly price in &#8377;, slot codes (like A1, A2) and the hours it is open. Once the admin approves the listing, drivers can book it.</span></span>
+                </li>
+                <li>
+                  <span class="step-num">4</span>
+                  <span><strong>Track your earnings</strong><span class="subtle">See every booking, the 15% platform fee and your payout in one place. You can change the price or pause the listing anytime.</span></span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="tips-grid" style="margin-top: 22px;">
+            <div class="tip-card">
+              <strong>Why verification?</strong>
+              <p class="subtle" style="margin-top: 4px;">It keeps everyone safe. Your status shows as <em>Pending</em>, <em>Verified</em> or <em>Rejected</em> &mdash; if rejected, you will see the reason and can fix it.</p>
+            </div>
+            <div class="tip-card">
+              <strong>No double bookings</strong>
+              <p class="subtle" style="margin-top: 4px;">A slot can never be booked twice for the same time, so your reserved spot is always yours.</p>
+            </div>
+            <div class="tip-card">
+              <strong>This is a demo</strong>
+              <p class="subtle" style="margin-top: 4px;">OTP, approvals and payments are simulated. Please don&rsquo;t upload real documents.</p>
+            </div>
+          </div>
+
+          <div class="info-cta">
+            <button type="button" class="btn btn-primary" data-login-tab="login">Log in or create account</button>
+            <button type="button" class="btn btn-outline" data-login-tab="about">About ParkEasy</button>
+          </div>
+        </div>
+
+        <!-- Panel 3: About -->
+        <div id="login-panel-about" class="info-panel hidden">
+          <h2 class="h2-section">
+            About
+            <span class="hand-word">
+              ParkEasy
+              <span class="hand-mark-slot" data-mark="underline"></span>
+            </span>
+          </h2>
+          <p class="lead" style="margin: 10px 0 26px; max-width: 62ch;">
+            ParkEasy is a neighbourhood parking marketplace. Drivers book verified private parking by the hour, and owners turn an unused driveway or bay into income.
+          </p>
+
+          <div class="tips-grid">
+            <div class="tip-card">
+              <strong>For drivers</strong>
+              <p class="subtle" style="margin-top: 4px;">Find a verified space near where you are going, book an exact time window and show a QR ticket on arrival.</p>
+            </div>
+            <div class="tip-card">
+              <strong>For owners</strong>
+              <p class="subtle" style="margin-top: 4px;">List an idle space, set your own price and opening hours, and watch your earnings and bookings.</p>
+            </div>
+            <div class="tip-card">
+              <strong>Checked before it goes live</strong>
+              <p class="subtle" style="margin-top: 4px;">Every driver, owner and listing is reviewed by an admin first, so the community stays trustworthy.</p>
+            </div>
+          </div>
+
+          <div class="roadmap-grid" style="margin-top: 22px;">
+            <div class="card">
+              <span class="badge badge-verified">Working now (Prototype)</span>
+              <ul class="check-list">
+                <li><span class="dot-check">&#10003;</span><span>Separate logins for Drivers, Owners and Admin</span></li>
+                <li><span class="dot-check">&#10003;</span><span>Driver &amp; Owner verification with simulated OTP and Pending / Verified / Rejected status</span></li>
+                <li><span class="dot-check">&#10003;</span><span>Neighbourhood map, time and price filters, and double-booking protection</span></li>
+                <li><span class="dot-check">&#10003;</span><span>Simulated checkout, QR ticket, check-in / check-out and earnings ledger</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="badge badge-neutral">Coming next (Production)</span>
+              <ul class="check-list">
+                <li><span class="dot-next">&rarr;</span><span>Secure document storage and automatic licence / ID checks</span></li>
+                <li><span class="dot-next">&rarr;</span><span>Live map, navigation and real-time slot availability</span></li>
+                <li><span class="dot-next">&rarr;</span><span>Real UPI / card payments and tax invoices</span></li>
+                <li><span class="dot-next">&rarr;</span><span>Gate and number-plate (ANPR) integration, plus push notifications</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="subtle" style="margin-top: 20px;">
+            Questions or feedback? Write to <a href="mailto:hello@parkeasy.demo" style="font-weight: 700; text-decoration: underline;">hello@parkeasy.demo</a>.
+          </p>
+
+          <div class="info-cta">
+            <button type="button" class="btn btn-primary" data-login-tab="login">Log in or create account</button>
+            <button type="button" class="btn btn-outline" data-login-tab="how">See how it works</button>
+          </div>
+        </div>
+
+      </div><!-- /container -->
+    </section>
+
+    <!-- ================================================================
+         2. VERIFICATION VIEW (After Create Account / Profile)
+         ================================================================ -->
+    <section id="view-verify" class="container verify-layout hidden">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px;">
+        <div>
+          <span class="badge badge-neutral" id="verify-role-badge">Driver Verification</span>
+          <h1 class="h2-section" style="margin-top: 8px;">
+            Complete your
+            <span class="hand-word">
+              verification
+              <span class="hand-mark-slot" data-mark="underline"></span>
+            </span>
+          </h1>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span id="verify-status-badge" class="badge badge-pending">Pending</span>
+          <button type="button" class="btn btn-outline btn-sm" id="verify-skip-home-btn">Continue to Home</button>
+        </div>
+      </div>
+
+      <div class="alert alert-warning" style="margin-bottom: 18px;">
+        <div>
+          <strong>Demo mode: Do not upload real documents.</strong>
+          File inputs preview filenames in memory only and are never stored or sent. Unverified drivers cannot book; unverified owners cannot publish spaces.
+        </div>
+      </div>
+
+      <div id="verify-rejection-banner" class="alert alert-danger hidden" style="margin-bottom: 18px;"></div>
+
+      <form id="verify-form" class="card form-grid">
+        <!-- Shared Identity & Simulated OTP -->
+        <div class="form-row-2">
+          <div class="field">
+            <label for="v-name">Full name</label>
+            <input id="v-name" class="input" type="text" placeholder="Enter your full name" required />
+          </div>
+          <div class="field">
+            <label for="v-mobile">Mobile number</label>
+            <input id="v-mobile" class="input" type="tel" placeholder="10-digit mobile number" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="v-otp">Simulated mobile OTP</label>
+          <div class="otp-row">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-send-otp">Send OTP</button>
+            <input id="v-otp" class="input" type="text" maxlength="6" placeholder="Enter 4-digit OTP" />
+            <button type="button" class="btn btn-primary btn-sm" id="btn-verify-otp">Verify OTP</button>
+            <span id="v-otp-badge" class="badge badge-neutral">Not verified</span>
+          </div>
+          <span id="v-otp-hint" class="field-hint">Click "Send OTP" to generate a simulated demo code.</span>
+        </div>
+
+        <!-- Driver-specific fields -->
+        <div id="verify-driver-fields" class="form-grid">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="v-dl-number">Driving licence number</label>
+              <input id="v-dl-number" class="input" type="text" placeholder="e.g. KA01-2021-0048192" />
+            </div>
+            <div class="field">
+              <label for="v-dl-expiry">Licence expiry date</label>
+              <input id="v-dl-expiry" class="input" type="date" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="v-dl-photo">Driving licence photo (demo only)</label>
+            <div class="upload-box">
+              <div>
+                <strong>Do not upload real documents</strong>
+                <div id="v-dl-photo-name" class="field-hint">No dummy file selected</div>
+              </div>
+              <input id="v-dl-photo" type="file" accept="image/*,.pdf" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="v-vehicle-number">Vehicle registration number</label>
+              <input id="v-vehicle-number" class="input" type="text" placeholder="e.g. KA-03-MN-4821" />
+            </div>
+            <div class="field">
+              <label for="v-vehicle-type">Vehicle type</label>
+              <select id="v-vehicle-type" class="select">
+                <option value="Bike/Scooter">Bike/Scooter</option>
+                <option value="Car" selected>Car</option>
+                <option value="SUV">SUV</option>
+                <option value="Auto">Auto</option>
+                <option value="EV">EV</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Owner-specific fields -->
+        <div id="verify-owner-fields" class="form-grid hidden">
+          <div class="field">
+            <label for="v-gov-id">Government photo ID (demo only)</label>
+            <div class="upload-box">
+              <div>
+                <strong>Do not upload real documents</strong>
+                <div id="v-gov-id-name" class="field-hint">No dummy file selected</div>
+              </div>
+              <input id="v-gov-id" type="file" accept="image/*,.pdf" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="v-proof-type">Ownership or right-to-use proof type</label>
+              <select id="v-proof-type" class="select">
+                <option value="Property tax receipt">Property tax receipt</option>
+                <option value="Electricity bill">Electricity bill</option>
+                <option value="Sale deed">Sale deed</option>
+                <option value="Rent agreement">Rent agreement</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="v-proof-file">Proof document (demo only)</label>
+              <div class="upload-box">
+                <span id="v-proof-file-name" class="field-hint">Do not upload real documents</span>
+                <input id="v-proof-file" type="file" accept="image/*,.pdf" />
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label style="display: flex; align-items: center; gap: 8px; font-weight: 600;">
+              <input id="v-noc-needed" type="checkbox" />
+              Society or landlord NOC needed for this space
+            </label>
+            <div id="v-noc-wrap" class="upload-box hidden">
+              <div>
+                <strong>Society / landlord NOC (demo only)</strong>
+                <div id="v-noc-file-name" class="field-hint">Do not upload real documents</div>
+              </div>
+              <input id="v-noc-file" type="file" accept="image/*,.pdf" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="v-owner-address">Parking address</label>
+            <input id="v-owner-address" class="input" type="text" placeholder="Street, apartment/building, neighborhood" />
+          </div>
+
+          <div class="field">
+            <label>Map location pin (click map to place pin)</label>
+            <div id="verify-map-picker" class="iso-map iso-map--compact"></div>
+            <span id="v-pin-coords" class="field-hint">Selected pin: 52%, 48%</span>
+          </div>
+
+          <div class="field">
+            <label for="v-space-photos">Space photos (demo only)</label>
+            <div class="upload-box">
+              <div>
+                <strong>Do not upload real photos/documents</strong>
+                <div id="v-space-photos-name" class="field-hint">No dummy photo selected</div>
+              </div>
+              <input id="v-space-photos" type="file" accept="image/*" multiple />
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; margin-top: 6px;">
+          <a href="admin.html" class="btn btn-outline">Open Admin Portal &rarr;</a>
+          <button type="submit" class="btn btn-primary" id="btn-submit-verification">Submit for Admin Approval</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================================================================
+         3. HOME VIEW (After Login)
+         ================================================================ -->
+    <div id="view-home" class="hidden">
+      <!-- Hero -->
+      <section class="section">
+        <div class="container hero-grid">
+          <div class="reveal">
+            <div class="hero-eyebrow">
+              <span class="badge badge-accent" id="home-role-pill">Driver view</span>
+              <span id="home-verify-note" class="subtle">Verification status checked live</span>
+            </div>
+            <h1 class="h1-hero" style="margin-bottom: 18px;">
+              Park without the
+              <span class="hand-word">
+                circling
+                <span class="hand-mark-slot" data-mark="circle"></span>
+              </span>
+            </h1>
+            <p class="lead" style="max-width: 48ch; margin-bottom: 26px;">
+              Reserve verified private driveways, society visitor bays, and idle commercial lots by the hour — with conflict-free slots and instant QR gate passes.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <button type="button" class="btn btn-primary" id="hero-role-cta">Find a parking spot</button>
+            </div>
+          </div>
+          <div class="reveal iso-float" id="hero-illustration"></div>
+        </div>
+      </section>
+
+      <!-- Bento Grid -->
+      <section class="section" style="padding-top: 24px;">
+        <div class="container">
+          <div class="reveal" style="margin-bottom: 28px; max-width: 60ch;">
+            <h2 class="h2-section">
+              Built for quick
+              <span class="hand-word">
+                turnarounds
+                <span class="hand-mark-slot" data-mark="underline"></span>
+              </span>
+            </h2>
+            <p class="lead" style="margin-top: 10px;">
+              Every core action in one connected prototype — from map search to owner payouts.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="card card-hover bento-card bento-span-7 reveal">
+              <div>
+                <span class="badge badge-neutral">01 · Search</span>
+                <h3 class="h3-card" style="margin-top: 10px;">Filter spaces by time, vehicle &amp; hourly rate</h3>
+                <p class="muted" style="margin-top: 6px;">
+                  Browse neighborhood pins, inspect slot dimensions, and verify conflict-free availability before booking.
+                </p>
+              </div>
+              <div class="bento-art" id="bento-art-search"></div>
+            </article>
+
+            <article class="card card-hover bento-card bento-card--accent bento-span-5 reveal">
+              <div>
+                <span class="badge badge-neutral">02 · Booking</span>
+                <h3 class="h3-card" style="margin-top: 10px;">Zero overlapping slot bookings</h3>
+                <p class="muted" style="margin-top: 6px;">
+                  Time-window conflict checks block double bookings on the exact same slot automatically.
+                </p>
+              </div>
+              <div class="bento-art" id="bento-art-booking"></div>
+            </article>
+
+            <article class="card card-hover bento-card bento-card--accent bento-span-5 reveal">
+              <div>
+                <span class="badge badge-neutral">03 · QR check-in</span>
+                <h3 class="h3-card" style="margin-top: 10px;">Instant QR ticket at the gate</h3>
+                <p class="muted" style="margin-top: 6px;">
+                  Each confirmed reservation issues a scannable SVG pass with one-tap check-in and check-out.
+                </p>
+              </div>
+              <div class="bento-art" id="bento-art-qr"></div>
+            </article>
+
+            <article class="card card-hover bento-card bento-span-7 reveal">
+              <div>
+                <span class="badge badge-neutral">04 · Owner earnings</span>
+                <h3 class="h3-card" style="margin-top: 10px;">Transparent hourly pricing &amp; simulated payouts</h3>
+                <p class="muted" style="margin-top: 6px;">
+                  Owners control availability hours, approve incoming requests, and track gross vs. platform fee in a live demo ledger.
+                </p>
+              </div>
+              <div class="bento-art" id="bento-art-earnings"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- Booking Flow Diagram -->
+      <section class="section" style="padding-top: 12px;">
+        <div class="container">
+          <div class="reveal" style="margin-bottom: 24px; max-width: 62ch;">
+            <span class="badge badge-neutral">Booking flow</span>
+            <h2 class="h2-section" style="margin-top: 8px;">
+              From search to gate in
+              <span class="hand-word">
+                five steps
+                <span class="hand-mark-slot" data-mark="underline"></span>
+              </span>
+            </h2>
+          </div>
+
+          <div class="flow-track reveal" aria-label="ParkEasy booking flow">
+            <div class="flow-step">
+              <span class="flow-step-num">1</span>
+              <h3 class="h3-card">Search area or PIN</h3>
+              <p class="subtle" style="margin-top: 6px;">Enter a 6-digit Indian PIN code, landmark, or use GPS radius (500 m to 5 km).</p>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-num">2</span>
+              <h3 class="h3-card">Pick vehicle &amp; hours</h3>
+              <p class="subtle" style="margin-top: 6px;">Select Bike/Scooter, Car, SUV, Auto, or EV and check Open/Closed hours.</p>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-num">3</span>
+              <h3 class="h3-card">Choose exact slot</h3>
+              <p class="subtle" style="margin-top: 6px;">Pick a floor &amp; bay (A1, B2) from the top-view seat map with Entry/Exit lanes.</p>
+            </div>
+            <div class="flow-step">
+              <span class="flow-step-num">4</span>
+              <h3 class="h3-card">10-min hold &amp; pay</h3>
+              <p class="subtle" style="margin-top: 6px;">Your slot is held for 10 minutes during simulated payment — released if unpaid.</p>
+            </div>
+            <div class="flow-step" style="background: var(--accent-soft); border-color: #bbf7d0;">
+              <span class="flow-step-num">5</span>
+              <h3 class="h3-card">QR check-in &amp; out</h3>
+              <p class="subtle" style="margin-top: 6px;">Show your QR pass with slot number at the gate for one-tap check-in &amp; check-out.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Built now / Coming next -->
+      <section class="section" style="padding-top: 12px;">
+        <div class="container">
+          <div class="reveal" style="margin-bottom: 24px;">
+            <span class="badge badge-neutral">Prototype scope</span>
+            <h2 class="h2-section" style="margin-top: 8px;">
+              Built now &amp;
+              <span class="hand-word">
+                coming next
+                <span class="hand-mark-slot" data-mark="circle"></span>
+              </span>
+            </h2>
+          </div>
+
+          <div class="roadmap-grid reveal">
+            <div class="card">
+              <span class="badge badge-verified">Built now (Prototype)</span>
+              <ul class="check-list">
+                <li><span class="dot-check">&#10003;</span><span>Driver, Parking Owner &amp; Admin portals with verification states</span></li>
+                <li><span class="dot-check">&#10003;</span><span>Indian 6-digit PIN code, landmark &amp; GPS radius search with Map/List views</span></li>
+                <li><span class="dot-check">&#10003;</span><span>Vehicle tabs with per-vehicle rates, EV charger status &amp; Open/Closed hours</span></li>
+                <li><span class="dot-check">&#10003;</span><span>Top-view slot picker with 10-minute payment hold &amp; overlap blocking</span></li>
+                <li><span class="dot-check">&#10003;</span><span>QR ticket check-in/out, owner layout builder &amp; simulated 15% earnings ledger</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="badge badge-neutral">Coming next (Production)</span>
+              <ul class="check-list">
+                <li><span class="dot-next">&rarr;</span><span>Encrypted KYC document vault &amp; automated DL / RC verification</span></li>
+                <li><span class="dot-next">&rarr;</span><span>Live map tiles, turn-by-turn routing &amp; IoT bay occupancy sensors</span></li>
+                <li><span class="dot-next">&rarr;</span><span>UPI / Card checkout, GST invoicing &amp; instant owner bank payouts</span></li>
+                <li><span class="dot-next">&rarr;</span><span>ANPR camera / boom-barrier integration &amp; WhatsApp/push alerts</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         4A. DRIVER DASHBOARD
+         ================================================================ -->
+    <section id="view-driver-dashboard" class="container dashboard-shell hidden">
+      <div class="dashboard-header">
+        <div>
+          <span class="badge badge-neutral">Driver Dashboard</span>
+          <h1 class="h2-section" style="margin-top: 8px;">
+            Find &amp; manage
+            <span class="hand-word">
+              parking
+              <span class="hand-mark-slot" data-mark="underline"></span>
+            </span>
+          </h1>
+        </div>
+        <div class="subtabs" role="tablist" aria-label="Driver dashboard sections">
+          <button type="button" class="subtab is-active" data-driver-tab="explore">Find parking</button>
+          <button type="button" class="subtab" data-driver-tab="bookings">My bookings</button>
+        </div>
+      </div>
+
+      <div id="driver-verify-gate" class="alert alert-warning hidden" style="margin-bottom: 20px;">
+        <div>
+          <strong id="driver-gate-title">Verification required to book</strong>
+          <div id="driver-gate-desc" class="subtle" style="color: inherit; margin-top: 2px;"></div>
+        </div>
+        <button type="button" class="btn btn-dark btn-sm" id="driver-gate-btn">Review verification</button>
+      </div>
+
+      <!-- Tab: Explore -->
+      <div id="driver-tab-explore">
+        <!-- Time Window -->
+        <div class="time-bar">
+          <div class="field">
+            <label for="d-date">Parking date</label>
+            <input id="d-date" class="input" type="date" />
+          </div>
+          <div class="field">
+            <label for="d-start">Entry time</label>
+            <input id="d-start" class="input" type="time" value="10:00" />
+          </div>
+          <div class="field">
+            <label for="d-end">Exit time</label>
+            <input id="d-end" class="input" type="time" value="12:00" />
+          </div>
+        </div>
+
+        <!-- PIN Code, Area/Landmark & Geolocation Radius Search -->
+        <div class="search-panel card" style="padding: 16px; margin-bottom: 16px;">
+          <div class="search-grid">
+            <div class="field">
+              <label for="d-pin">Indian PIN code (6 digits)</label>
+              <input
+                id="d-pin"
+                class="input"
+                type="text"
+                inputmode="numeric"
+                maxlength="6"
+                placeholder="e.g. 560038, 560001, 400050"
+              />
+            </div>
+
+            <div class="field">
+              <label for="d-search">Area, landmark or space name</label>
+              <input
+                id="d-search"
+                class="input"
+                type="search"
+                placeholder="e.g. Indiranagar, Metro, Bandra"
+              />
+            </div>
+
+            <div class="field">
+              <label for="d-radius">Location radius</label>
+              <div class="locate-row">
+                <button type="button" class="btn btn-outline btn-sm" id="d-locate-btn">Use my location</button>
+                <select id="d-radius" class="select">
+                  <option value="0.5">500 m</option>
+                  <option value="1">1 km</option>
+                  <option value="3" selected>3 km</option>
+                  <option value="5">5 km</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" style="justify-content: flex-end;">
+              <label class="sr-only" for="d-clear-search">Reset filters</label>
+              <button type="button" class="btn btn-ghost btn-sm" id="d-clear-search">Clear search</button>
+            </div>
+          </div>
+
+          <div id="d-search-notice" class="alert hidden" style="margin-top: 12px;" role="status"></div>
+        </div>
+
+        <!-- Vehicle Tabs -->
+        <div class="vehicle-tabs-wrap" style="margin-bottom: 16px;">
+          <div id="d-vehicle-tabs" class="vehicle-tabs" role="tablist" aria-label="Filter by vehicle type">
+            <button type="button" class="vehicle-tab is-active" data-vehicle-tab="all" role="tab" aria-selected="true">All vehicles</button>
+            <button type="button" class="vehicle-tab" data-vehicle-tab="Bike/Scooter" role="tab" aria-selected="false">Bike/Scooter</button>
+            <button type="button" class="vehicle-tab" data-vehicle-tab="Car" role="tab" aria-selected="false">Car</button>
+            <button type="button" class="vehicle-tab" data-vehicle-tab="SUV" role="tab" aria-selected="false">SUV</button>
+            <button type="button" class="vehicle-tab" data-vehicle-tab="Auto" role="tab" aria-selected="false">Auto</button>
+            <button type="button" class="vehicle-tab" data-vehicle-tab="EV" role="tab" aria-selected="false">EV</button>
+          </div>
+
+          <div class="explore-controls">
+            <select id="d-sort" class="select" aria-label="Sort spaces by">
+              <option value="distance">Sort: Nearest first</option>
+              <option value="price">Sort: Lowest price</option>
+            </select>
+            <select id="d-only-free" class="select" aria-label="Filter availability">
+              <option value="all">All verified spaces</option>
+              <option value="free">Open &amp; available only</option>
+            </select>
+            <div class="view-toggle" role="group" aria-label="Map or list view">
+              <button type="button" class="view-toggle-btn is-active" data-explore-view="split">Split</button>
+              <button type="button" class="view-toggle-btn" data-explore-view="list">List</button>
+              <button type="button" class="view-toggle-btn" data-explore-view="map">Map</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="driver-explore-grid" class="driver-grid">
+          <div id="driver-map-panel" class="card" style="padding: 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; flex-wrap: wrap;">
+              <strong>Area &amp; PIN Map</strong>
+              <span class="subtle" id="driver-map-subtitle">Click a pin to highlight space</span>
+            </div>
+            <div id="driver-map" class="iso-map"></div>
+          </div>
+
+          <div id="driver-spaces-list" class="spaces-list"></div>
+        </div>
+      </div>
+
+      <!-- Tab: My Bookings -->
+      <div id="driver-tab-bookings" class="hidden">
+        <div id="driver-bookings-list" class="spaces-list"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4B. OWNER DASHBOARD
+         ================================================================ -->
+    <section id="view-owner-dashboard" class="container dashboard-shell hidden">
+      <div class="dashboard-header">
+        <div>
+          <span class="badge badge-neutral">Parking Owner Dashboard</span>
+          <h1 class="h2-section" style="margin-top: 8px;">
+            Spaces &amp;
+            <span class="hand-word">
+              earnings
+              <span class="hand-mark-slot" data-mark="circle"></span>
+            </span>
+          </h1>
+        </div>
+        <div class="subtabs" role="tablist" aria-label="Owner dashboard sections">
+          <button type="button" class="subtab is-active" data-owner-tab="spaces">My spaces</button>
+          <button type="button" class="subtab" data-owner-tab="requests">Booking requests</button>
+          <button type="button" class="subtab" data-owner-tab="earnings">Earnings (Simulated)</button>
+        </div>
+      </div>
+
+      <div id="owner-verify-gate" class="alert alert-warning hidden" style="margin-bottom: 20px;">
+        <div>
+          <strong id="owner-gate-title">Verification required to publish spaces</strong>
+          <div id="owner-gate-desc" class="subtle" style="color: inherit; margin-top: 2px;"></div>
+        </div>
+        <button type="button" class="btn btn-dark btn-sm" id="owner-gate-btn">Review verification</button>
+      </div>
+
+      <!-- Tab: My Spaces -->
+      <div id="owner-tab-spaces">
+        <div class="driver-grid">
+          <form id="owner-add-space-form" class="card form-grid">
+            <h2 class="h3-card">Add a parking space</h2>
+            <div class="field">
+              <label for="o-title">Space title</label>
+              <input id="o-title" class="input" type="text" placeholder="e.g. Maple Court Covered Bay" required />
+            </div>
+            <div class="field">
+              <label for="o-address">Street address &amp; neighborhood</label>
+              <input id="o-address" class="input" type="text" placeholder="e.g. 42 12th Main, Indiranagar, Bengaluru" required />
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="o-pincode">6-digit Indian PIN code</label>
+                <input id="o-pincode" class="input" type="text" inputmode="numeric" maxlength="6" placeholder="e.g. 560038" required />
+              </div>
+              <div class="field">
+                <label for="o-landmark">Area / Landmark</label>
+                <input id="o-landmark" class="input" type="text" placeholder="e.g. Near Metro Gate 1" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="o-open">Opening time</label>
+                <input id="o-open" class="input" type="time" value="06:00" required />
+              </div>
+              <div class="field">
+                <label for="o-close">Closing time</label>
+                <input id="o-close" class="input" type="time" value="23:00" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Supported vehicles &amp; hourly prices (₹ simulated)</label>
+              <div class="vehicle-price-grid">
+                <label class="vp-row">
+                  <span><input type="checkbox" name="o-vtype" value="Bike/Scooter" checked /> Bike/Scooter</span>
+                  <input type="number" class="input input-sm" id="o-price-bike" value="15" min="5" max="500" aria-label="Bike/Scooter hourly price" />
+                </label>
+                <label class="vp-row">
+                  <span><input type="checkbox" name="o-vtype" value="Car" checked /> Car</span>
+                  <input type="number" class="input input-sm" id="o-price-car" value="35" min="5" max="500" aria-label="Car hourly price" />
+                </label>
+                <label class="vp-row">
+                  <span><input type="checkbox" name="o-vtype" value="SUV" /> SUV</span>
+                  <input type="number" class="input input-sm" id="o-price-suv" value="50" min="5" max="500" aria-label="SUV hourly price" />
+                </label>
+                <label class="vp-row">
+                  <span><input type="checkbox" name="o-vtype" value="Auto" /> Auto</span>
+                  <input type="number" class="input input-sm" id="o-price-auto" value="25" min="5" max="500" aria-label="Auto hourly price" />
+                </label>
+                <label class="vp-row">
+                  <span><input type="checkbox" name="o-vtype" value="EV" /> EV</span>
+                  <input type="number" class="input input-sm" id="o-price-ev" value="55" min="5" max="500" aria-label="EV hourly price" />
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label style="display: flex; align-items: center; gap: 8px;">
+                  <input type="checkbox" id="o-ev-available" />
+                  EV charging available
+                </label>
+                <input id="o-ev-type" class="input" type="text" value="AC Type-2 (7.4 kW)" placeholder="Charger type" />
+              </div>
+              <div class="field">
+                <label for="o-ev-chargers">EV charger points</label>
+                <input id="o-ev-chargers" class="input" type="number" min="0" max="20" value="1" />
+              </div>
+            </div>
+
+            <!-- Visual Slot Layout Builder -->
+            <div class="field">
+              <label>Build top-view slot layout</label>
+              <div class="layout-builder-box">
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="o-floor-name">Floor name</label>
+                    <input id="o-floor-name" class="input" type="text" value="Ground Floor" />
+                  </div>
+                  <div class="field">
+                    <label for="o-builder-rows">Rows (e.g. A, B)</label>
+                    <input id="o-builder-rows" class="input" type="text" value="A, B" />
+                  </div>
+                </div>
+                <div class="form-row-2" style="margin-top: 8px;">
+                  <div class="field">
+                    <label for="o-builder-cols">Slots per row</label>
+                    <input id="o-builder-cols" class="input" type="number" min="1" max="8" value="3" />
+                  </div>
+                  <div class="field" style="justify-content: flex-end;">
+                    <button type="button" class="btn btn-outline btn-sm" id="o-generate-layout-btn">Generate / Reset Layout</button>
+                  </div>
+                </div>
+                <div id="o-layout-preview" class="builder-preview" style="margin-top: 10px;"></div>
+                <span class="field-hint">Tap any slot in the preview to toggle Open vs Closed before submitting.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Pin location on map</label>
+              <div id="owner-map-picker" class="iso-map iso-map--compact"></div>
+              <span id="o-pin-coords" class="field-hint">Pin: 45%, 52%</span>
+            </div>
+            <button type="submit" class="btn btn-primary" id="btn-publish-space">Submit listing for Admin approval</button>
+          </form>
+
+          <div id="owner-spaces-list" class="spaces-list"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Booking Requests -->
+      <div id="owner-tab-requests" class="hidden">
+        <div id="owner-requests-list" class="spaces-list"></div>
+      </div>
+
+      <!-- Tab: Earnings (Simulated) -->
+      <div id="owner-tab-earnings" class="hidden">
+        <div class="alert alert-success" style="margin-bottom: 18px;">
+          <span><strong>Simulated earnings ledger:</strong> All amounts shown below are simulated demo calculations (15% platform fee).</span>
+        </div>
+        <div id="owner-earnings-stats" class="stats-row"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Space &amp; Slot</th>
+                <th>Window</th>
+                <th>Status</th>
+                <th>Gross (Simulated)</th>
+                <th>Fee (15%)</th>
+                <th>Net (Simulated)</th>
+              </tr>
+            </thead>
+            <tbody id="owner-earnings-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand-link">
+        <span id="footer-logo-slot"></span>
+        <span>ParkEasy Prototype</span>
+      </div>
+      <div class="footer-links">
+        <a href="promo.html">35s Promo Video</a>
+        <a href="https://github.com/parkeasy-prototype" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:hello@parkeasy.demo">Contact</a>
+        <a href="admin.html">Admin portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       MODALS: Booking Checkout, QR Ticket, Profile
+       ================================================================ -->
+  <div id="modal-booking" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-booking-title">
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-header">
+        <h2 id="modal-booking-title" class="h3-card">Select your parking slot</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="modal-booking">Close</button>
+      </div>
+      <div id="modal-booking-body" class="form-grid"></div>
+    </div>
+  </div>
+
+  <div id="modal-qr" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-qr-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-qr-title" class="h3-card">QR Parking Ticket</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="modal-qr">Close</button>
+      </div>
+      <div id="modal-qr-body"></div>
+    </div>
+  </div>
+
+  <div id="modal-profile" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-profile-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-profile-title" class="h3-card">Account &amp; Verification</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="modal-profile">Close</button>
+      </div>
+      <div id="modal-profile-body" class="form-grid"></div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/illustrations.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
